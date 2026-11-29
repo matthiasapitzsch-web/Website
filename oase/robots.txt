@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://headless-fpmbysfwgdv-deinegesundheitsoa-1412.wix-site-host.com/sitemap.xml
