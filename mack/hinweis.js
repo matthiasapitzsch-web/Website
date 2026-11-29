@@ -1,4 +1,4 @@
-/* Hinweisleiste: Text eintragen, um sie auf Startseite und Anfahrt anzuzeigen. Leer lassen = keine Leiste.
+/* Hinweisleiste: Text eintragen, um sie auf allen Seiten anzuzeigen, die hinweis.js einbinden. Leer lassen = keine Leiste.
    von / bis (Format JJJJ-MM-TT) sind optional: außerhalb des Zeitraums wird die Leiste ausgeblendet. */
 window.HINWEIS = { text: "Diese Website setzt nur technisch notwendige Cookies. Statistik und Werbung sind ausgeschaltet.", linkText: "Mehr im Datenschutz", link: "datenschutz.html", von: "", bis: "" };
 (function(){

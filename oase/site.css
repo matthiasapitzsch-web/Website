@@ -674,3 +674,8 @@ img{border-radius:14px}
 .cb-in{padding:12px 14px;font-size:16px}
 .cb-send{padding:0 18px;font-size:15px}
 @media(max-width:520px){.cb-panel{left:8px;right:8px;width:auto;bottom:84px;max-height:calc(100vh - 110px)}}
+
+/* Korrekturen 29.11.2026 */
+.map{min-width:0;max-width:100%}
+@media(max-width:600px){.map{aspect-ratio:auto;min-height:340px}}
+.apply-lines li>span:last-child{min-width:0;overflow-wrap:anywhere}
