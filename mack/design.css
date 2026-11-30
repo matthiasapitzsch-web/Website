@@ -342,3 +342,116 @@ body{font-size:18px;line-height:1.62;letter-spacing:0}
 /* Physiotherapie Mack: Überschriften in Source Sans */
 :root{--font-head:var(--font);--h1w:700;--h2w:700;--h3w:600}
 h1{letter-spacing:-.015em!important}
+
+/* ==========================================================
+   Modernes Design (30.11.2026): Karten mit Tiefe, klare
+   Farbflächen, großzügige Abstände.
+   ========================================================== */
+:root{--r-sm:8px;--r-md:14px;--r-lg:22px;--deep:color-mix(in srgb,var(--brand) 62%,#04121c);--shadow-1:0 1px 2px rgba(16,34,54,.05),0 6px 20px -10px rgba(16,34,54,.18);--shadow-2:0 2px 4px rgba(16,34,54,.06),0 18px 40px -18px rgba(16,34,54,.32)}
+@media(prefers-color-scheme:dark){:root{--deep:color-mix(in srgb,var(--brand) 22%,var(--paper));--shadow-1:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);--shadow-2:0 2px 6px rgba(0,0,0,.35),0 20px 44px -18px rgba(0,0,0,.7)}}
+
+/* Kopfzeile: hell und leicht durchscheinend */
+.site-header{background:color-mix(in srgb,var(--paper) 86%,transparent)!important;-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
+.site-header .btn{border-radius:999px!important}
+
+/* Schrift */
+.hero h1{font-size:clamp(38px,5.4vw,66px)!important;line-height:1.04!important;max-width:15ch}
+.head h2,.blk h2{font-size:clamp(30px,3.4vw,44px)!important}
+.eyebrow{display:inline-flex!important;align-items:center;gap:8px;color:var(--brand)!important;font-weight:650!important}
+.eyebrow::before{content:""!important;display:inline-block!important;width:22px;height:2px;border-radius:2px;background:currentColor}
+
+/* Buttons */
+.btn{border-radius:999px!important;padding:14px 26px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background .18s ease!important}
+.btn:not(.ghost){box-shadow:0 8px 20px -10px color-mix(in srgb,var(--brand) 80%,transparent)!important}
+.btn:hover{transform:translateY(-1px)!important;filter:brightness(1.06)}
+.btn.ghost{background:var(--paper)!important;border:1px solid var(--line)!important}
+.btn.ghost:hover{border-color:var(--brand)!important;color:var(--brand)!important;background:var(--paper)!important}
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover,.svc,.svc:hover{transition:none!important;transform:none!important}}
+
+/* Einstieg */
+.hero{background:radial-gradient(1200px 520px at 85% 10%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 70%),var(--bg)!important;border-bottom:0!important;padding-top:72px!important}
+.hero-visual.logo-only{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 16%,var(--paper)),color-mix(in srgb,var(--brand) 5%,var(--paper)));border:1px solid color-mix(in srgb,var(--brand) 18%,var(--line));border-radius:32px;padding:36px 36px 28px!important;max-width:440px;margin-left:auto}
+.hv-mark{background:var(--paper)!important;border:0!important;border-radius:var(--r-lg)!important;box-shadow:var(--shadow-2)!important}
+.hero-visual .open-badge{border-radius:999px!important;background:var(--paper)!important;box-shadow:var(--shadow-1)!important;border:0!important;margin-top:20px!important;padding:8px 16px!important}
+.facts{gap:16px!important;margin-top:56px!important;padding-bottom:56px}
+.fact,.fact+.fact{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:var(--r-md)!important;padding:18px 22px!important;box-shadow:var(--shadow-1)!important}
+@media(max-width:700px){.facts{gap:10px!important}.fact,.fact+.fact{border:1px solid var(--line)!important;padding:14px 18px!important}.hero-visual.logo-only{margin:0 auto;padding:22px 22px 18px!important;border-radius:24px}.hero{padding-top:40px!important}}
+
+/* Abschnitte */
+section{padding:96px 0}
+@media(max-width:700px){section{padding:64px 0}}
+
+/* Leistungen: Karten mit Symbol */
+.svc-grid{gap:20px!important}
+.svc{display:flex!important;flex-direction:column;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;padding:28px 28px 24px!important;box-shadow:var(--shadow-1)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+.svc:hover{transform:translateY(-3px)!important;box-shadow:var(--shadow-2)!important;border-color:color-mix(in srgb,var(--brand) 40%,var(--line))!important;background:var(--paper)!important}
+.svc .ico{display:grid!important;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--soft);color:var(--brand);margin:0 0 18px!important;position:static!important}
+.svc .ico svg{width:28px;height:28px}
+.svc .num{display:block!important;position:static!important;font-size:13px!important;font-weight:650;letter-spacing:.02em;color:var(--muted)!important;margin:0 0 4px!important;background:none!important;opacity:1!important}
+.svc h3{font-size:21px!important;margin-bottom:8px}
+.svc p{flex:1}
+.svc .more{margin-top:14px;font-weight:650}
+
+/* Zuzahlungs-Hinweis: kräftige Farbfläche */
+.zzr-tz{background:var(--deep)!important;color:#fff!important;border:0!important;border-radius:28px!important;padding:44px 48px!important;box-shadow:var(--shadow-2);position:relative;overflow:hidden}
+.zzr-tz::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+.zzr-tz h2{color:#fff!important}
+.zzr-tz .eyebrow,.zzr-tz p.zzr-tz-t{color:rgba(255,255,255,.82)!important}
+.zzr-tz-ex{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:var(--r-md)!important;color:#fff}
+.zzr-tz-ex span,.zzr-tz-ex small{color:rgba(255,255,255,.78)!important}
+.zzr-tz-ex b{color:#fff!important}
+.zzr-tz .btn{background:#fff!important;border-color:#fff!important;color:var(--deep)!important;box-shadow:none!important;position:relative;z-index:1}
+@media(max-width:700px){.zzr-tz{padding:28px 22px!important;border-radius:22px!important}}
+
+/* Anliegen: weiche Kacheln */
+.reason{border-radius:var(--r-md)!important;background:var(--bg)!important;border:1px solid var(--line)!important;transition:border-color .18s,background .18s,box-shadow .18s!important}
+.reason:hover{border-color:var(--brand)!important;background:var(--paper)!important;box-shadow:var(--shadow-1)!important}
+.reason[aria-pressed="true"]{background:var(--brand)!important;color:var(--brand-ink)!important;border-color:var(--brand)!important}
+.reco{border-radius:var(--r-lg)!important;box-shadow:var(--shadow-1)!important}
+
+/* So läuft es ab: dunkles Band mit Nummern */
+.band{background:var(--deep)!important;color:#fff!important;border:0!important}
+.band h2,.band h3{color:#fff!important}
+.band .sub-text,.band p,.band .step p{color:rgba(255,255,255,.8)!important}
+.band a:not(.btn){color:#fff!important}
+.band .step{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:var(--r-lg)!important;padding:28px!important}
+.band .step .n{display:grid!important;place-items:center;width:44px!important;height:44px!important;border-radius:50%;background:#fff!important;color:var(--deep)!important;font-size:18px!important;margin:0 0 18px!important}
+.band .step .n::before{content:none!important}
+
+/* Ansprechpartnerin, Karten allgemein */
+.teaser,.card,.contact-form,.member,.glance,.zzr-card,.reco,.info{border-radius:var(--r-lg)!important;box-shadow:var(--shadow-1)!important;border:1px solid var(--line)!important;background:var(--paper)!important}
+.teaser{padding:32px 36px!important;border-left:0!important;position:relative;overflow:hidden}
+.teaser::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--brand)}
+.chips li,.chips a,.member .chips a,.member .chips li,.team-chips li{border-radius:999px!important}
+
+/* Einblicke: Bilder mit runden Ecken */
+.einblicke{background:var(--bg)!important}
+.shots img{border-radius:var(--r-lg)!important;box-shadow:var(--shadow-1)!important}
+.shots figcaption{padding-left:4px}
+
+/* Karriere auf der Startseite */
+#karriere>.wrap{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:48px!important;box-shadow:var(--shadow-1)}
+#karriere{background:var(--bg)!important}
+@media(max-width:700px){#karriere>.wrap{padding:28px 22px!important;border-radius:22px;margin:0 16px;width:auto}}
+
+/* Kontakt */
+#kontakt{background:var(--bg)!important;border-top:0!important}
+#kontakt .card{padding:32px!important}
+
+/* Unterseiten */
+.sub{background:radial-gradient(900px 380px at 90% 0%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 70%),var(--bg)!important;border-bottom:0!important}
+.case,.mini-steps li,.job-card{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;padding:24px!important;box-shadow:var(--shadow-1)!important}
+.case{border-top:1px solid var(--line)!important}
+.mini-steps li::before{color:var(--brand)!important}
+.qa{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:var(--r-md)!important;padding:2px 22px!important}
+.qa[open]{box-shadow:var(--shadow-1)!important;border-color:color-mix(in srgb,var(--brand) 35%,var(--line))!important}
+.apply-box{border-radius:var(--r-lg)!important;border-left:1px solid var(--line)!important;box-shadow:var(--shadow-1)!important}
+.zzr-total{border-radius:var(--r-lg)!important}
+.zzr-f select,.zzr-f input,input,select,textarea{border-radius:10px!important}
+
+/* Fragen-Assistent */
+.cb-fab{border-radius:999px!important}
+
+/* Fußzeile */
+.site-footer{border-top:0!important}
+@media(max-width:700px){.hero-visual.logo-only{max-width:300px}}
