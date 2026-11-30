@@ -197,3 +197,10 @@ section{padding:88px 0}
 .faq{border-top:0!important}
 h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;hyphenate-limit-chars:10 4 4}
 @media(max-width:480px){.sub h1{font-size:clamp(32px,9vw,40px)}h2{font-size:clamp(27px,7.4vw,34px)}}
+/* Einstieg nur mit Logo (30.11.2026) */
+.hero-visual.logo-only{padding:0 0 28px}
+.hv-mark{display:grid;place-items:center;aspect-ratio:1/1;padding:13%;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+.hv-mark.wide{aspect-ratio:4/3;padding:10%}
+.hv-mark img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+.hero-visual.logo-only .open-badge{left:50%!important;transform:translateX(-50%)!important}
+@media(max-width:900px){.hero-visual.logo-only{max-width:360px;margin:24px auto 0;padding-bottom:26px}.hv-mark,.hv-mark.wide{aspect-ratio:auto;padding:28px 36px}.hv-mark img{width:auto;max-width:100%;max-height:190px;margin:0 auto}}
