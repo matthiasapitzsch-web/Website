@@ -29,7 +29,7 @@ window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);
     if(!a.parentNode)document.body.appendChild(a);
     if(!f){a.style.right="18px";a.style.bottom="18px";return false;}
     var cs=getComputedStyle(f),r=f.getBoundingClientRect();
-    a.style.bottom=cs.bottom;a.style.right=(window.innerWidth-r.left+10)+"px";a.style.height=r.height+"px";
+    a.style.right=cs.right;a.style.bottom=(parseFloat(cs.bottom)+r.height+12)+"px";
     a.classList.toggle("zzr-fab-off",f.getAttribute("aria-expanded")==="true");
     return true;
   }
