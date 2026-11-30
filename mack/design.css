@@ -484,3 +484,12 @@ section{padding:96px 0}
 .zu-note{max-width:560px;margin:28px 0 0;padding:16px 20px;background:color-mix(in srgb,var(--accent) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:var(--r-md,12px);color:var(--ink)}
 .zu-note b{color:var(--accent)}
 .open-badge.inline{display:inline-flex!important;position:static!important;border-radius:999px!important;margin-bottom:18px}
+
+/* Zuzahlung neben dem Fragen-Assistenten (30.11.2026) */
+.zzr-fab{position:fixed;z-index:59;display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 8px;border-radius:999px;background:var(--paper);color:var(--brand);border:1.5px solid var(--brand);font-weight:650;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease}
+.zzr-fab:hover{transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.zzr-fab-i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.zzr-fab-i svg{width:20px;height:20px}
+.zzr-fab-off{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.zzr-fab,.zzr-fab:hover{transition:none;transform:none}}
+@media print{.zzr-fab{display:none}}
