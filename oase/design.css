@@ -204,3 +204,106 @@ h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;hyphenate-li
 .hv-mark img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
 .hero-visual.logo-only .open-badge{left:50%!important;transform:translateX(-50%)!important}
 @media(max-width:900px){.hero-visual.logo-only{max-width:360px;margin:24px auto 0;padding-bottom:26px}.hv-mark,.hv-mark.wide{aspect-ratio:auto;padding:28px 36px}.hv-mark img{width:auto;max-width:100%;max-height:190px;margin:0 auto}}
+/* ==========================================================
+   Ruhige Gestaltung (30.11.2026): sachlich statt verspielt.
+   Weniger Kästen und Effekte, klare Linien, normale Ecken.
+   ========================================================== */
+:root{--r-sm:4px;--r-md:6px;--r-lg:8px}
+
+/* Schrift: normale Laufweite, keine Effekte */
+h1{letter-spacing:-.02em!important;line-height:1.1!important}
+h2{letter-spacing:-.012em!important;line-height:1.18!important}
+.hl{color:inherit!important;background:none!important;padding:0!important}
+.eyebrow{display:block!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important;margin:0 0 10px!important}
+.eyebrow::before{display:none!important;content:none!important}
+.hero h1{font-size:clamp(36px,4.6vw,54px)!important;max-width:16ch}
+.sub h1{font-size:clamp(34px,4.2vw,50px)!important}
+.head h2,.blk h2{font-size:clamp(28px,3vw,38px)!important}
+.head{align-items:end}
+
+/* Buttons: schlicht, ohne Pfeile und Anheben */
+.btn{border-radius:6px!important;box-shadow:none!important;transform:none!important;padding:13px 22px;font-weight:650!important}
+.btn:hover{transform:none!important;box-shadow:none!important;filter:brightness(.94)}
+.btn::after{content:none!important;display:none!important}
+.btn.ghost{border-width:1px!important;border-color:var(--line)!important;color:var(--ink)!important}
+.btn.ghost:hover{background:var(--soft)!important;color:var(--ink)!important;filter:none}
+.btn-sm{padding:9px 16px!important}
+
+/* Einstieg: ruhiger Hintergrund, Logo ohne Schwebe-Effekte */
+.hero{background-image:none!important;background-color:var(--bg)!important;border-bottom:1px solid var(--line)}
+.hv-mark{border-radius:var(--r-lg)!important;box-shadow:none!important}
+.hero-visual .open-badge{position:static!important;transform:none!important;margin:14px auto 0!important;width:max-content;max-width:100%;box-shadow:none!important;border-radius:6px!important;font-weight:600!important;font-size:14.5px!important}
+.hero-visual.logo-only{padding-bottom:0!important}
+
+/* Fakten: Textzeile mit Trennlinien statt Karten mit Symbolen */
+.facts{gap:0!important;margin-top:48px!important;border-top:1px solid var(--line)!important}
+.fact{padding:18px 24px 4px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.fact+.fact{padding-left:24px!important;border-left:1px solid var(--line)!important}
+.fact::before,.fact::after{display:none!important;content:none!important}
+@media(max-width:700px){.fact+.fact{padding-left:0!important;border-left:0!important;border-top:1px solid var(--line)!important}.fact{padding:14px 0!important}}
+
+/* Abschnitte */
+section{padding:80px 0}
+.blk.alt,.statement{background:var(--paper)}
+
+/* Leistungen: Liste mit Linien statt Karten-Raster */
+.svc-grid{gap:0 40px!important}
+.svc{padding:24px 0 28px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important}
+.svc:hover{transform:none!important;box-shadow:none!important;background:none!important}
+.svc:hover h3{color:var(--brand)}
+.svc .ico,.svc .num,.svc::before{display:none!important}
+.svc h3{font-size:20px!important}
+.svc .more::after{content:" →"}
+
+/* Allgemeine Kästen: flach, feine Linie, kleine Ecken */
+.case,.mini-steps li,.job-card,.member,.contact-form,.card,.info,.glance,.perks,.qa,.zzr-card,.step,.reason,.apply-box,.reco{border-radius:var(--r-md)!important;box-shadow:none!important;transform:none!important}
+.case:hover,.reason:hover,.chips a:hover{transform:none!important;box-shadow:none!important}
+.case,.mini-steps li{background:none!important;border:0!important;border-top:2px solid var(--brand)!important;border-radius:0!important;padding:18px 0 0!important}
+.cases,.mini-steps{gap:28px 36px!important}
+.mini-steps li::before{width:auto!important;height:auto!important;margin:0 0 6px!important;background:none!important;border-radius:0!important;color:var(--brand)!important;font-size:15px!important;font-weight:700!important;display:block!important;font-family:var(--font)!important}
+.mini-steps li::before{content:"Schritt " counter(s)!important}
+.qa{padding:0 18px!important;margin-bottom:8px!important}
+.chips a{border-radius:6px!important}
+.shots img{border-radius:var(--r-md)!important;box-shadow:none!important}
+
+/* "So läuft es ab": hell statt dunkles Band mit großen Zahlen */
+.band{background:var(--bg)!important;color:var(--ink)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band h2,.band h3{color:var(--ink)!important}
+.band .sub-text,.band p,.band .step p{color:var(--muted)!important}
+.band a:not(.btn){color:var(--brand)!important}
+.band .step{background:none!important;border:0!important;border-top:2px solid var(--brand)!important;border-radius:0!important;padding:18px 0 0!important}
+.step .n{font-size:15px!important;font-weight:700!important;color:var(--brand)!important;letter-spacing:0!important;margin:0 0 6px!important;background:none!important;width:auto!important;height:auto!important}
+.step .n::before{content:"Schritt "}
+
+/* Zuzahlungs-Hinweis: dezenter Kasten statt Werbebanner */
+.zzr-teaser{padding-bottom:80px!important}
+.zzr-tz{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--r-md)!important;padding:32px 36px!important}
+.zzr-tz h2{color:var(--ink)!important;font-size:clamp(24px,2.6vw,32px)!important}
+.zzr-tz .eyebrow,.zzr-tz p.zzr-tz-t{color:var(--muted)!important;opacity:1!important}
+.zzr-tz-ex{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:var(--r-md)!important}
+.zzr-tz-ex span,.zzr-tz-ex small{opacity:1!important;color:var(--muted)}
+.zzr-tz-ex b{color:var(--ink)}
+.zzr-tz .btn{background:var(--brand)!important;border-color:var(--brand)!important;color:var(--brand-ink)!important}
+
+/* Unterseiten-Kopf ohne Verlauf */
+.sub{background:var(--paper)!important;border-bottom:1px solid var(--line)}
+
+/* Fragen-Assistent: kleiner und ohne Pulsieren */
+.cb-fab{animation:none!important;padding:8px 16px 8px 8px!important;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)!important;font-size:15px!important}
+.cb-fab-i{width:34px!important;height:34px!important}
+.cb-fab-t::after{content:"Fragen?"!important;font-size:15px!important}
+
+/* Kopfzeile ohne Schatten-Effekt */
+.site-header.scrolled{box-shadow:none!important}
+/* Feinschliff */
+.hero-visual.logo-only{display:flex;flex-direction:column;align-items:center;max-width:420px}
+.hv-mark{width:100%}
+.facts{border-top:0!important}
+.fact{border-top:1px solid var(--line)!important}
+#kontakt{background:var(--paper)!important;color:var(--ink)!important;border-top:1px solid var(--line)}
+#kontakt h2{color:var(--ink)!important}
+#kontakt .sub-text,#kontakt .dl li span{color:var(--muted)!important}
+#kontakt .dl li{border-bottom-color:var(--line)!important}
+#kontakt .addr a{color:var(--brand)!important}
+#kontakt .card{border:1px solid var(--line)!important;border-radius:var(--r-md)!important;box-shadow:none!important}
+.hero-visual.logo-only .open-badge{transform:none!important;left:auto!important}
