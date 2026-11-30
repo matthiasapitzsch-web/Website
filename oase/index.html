@@ -153,10 +153,16 @@ try{
 var p=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Berlin",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
 var o={};p.forEach(function(x){o[x.type]=x.value;});
 var d=map[o.weekday],m=(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10);
-var t=H[d],txt,open=false;
+var q={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){q[x.type]=x.value;});
+/* Schließzeiten (von, bis einschließlich) */
+var Z=[["2026-12-21","2027-01-03"]];
+function ds(i){return new Date(Date.UTC(+q.year,+q.month-1,+q.day+i)).toISOString().slice(0,10);}
+function zu(i){var s=ds(i);for(var k=0;k<Z.length;k++){if(s>=Z[k][0]&&s<=Z[k][1])return true;}return false;}
+var heuteZu=zu(0),t=heuteZu?null:H[d],txt,open=false;
 if(t&&m>=t[0]&&m<t[1]){open=true;txt="Jetzt geöffnet · bis "+f(t[1])+" Uhr";}
-else{var nd=null,add=0;if(t&&m<t[0]){nd=d;add=0;}else{for(var i=1;i<=7;i++){var dd=(d+i)%7;if(H[dd]){nd=dd;add=i;break;}}}
-txt="Aktuell geschlossen · "+(add===0?"heute ab ":(add===1?"morgen ab ":N[nd]+" ab "))+f(H[nd][0])+" Uhr";}
+else{var add=-1,sk=heuteZu;for(var i=(t&&m<t[0])?0:1;i<=60;i++){if(!H[(d+i)%7])continue;if(zu(i)){sk=true;continue;}add=i;break;}
+var nd=(d+add)%7,dt=ds(add),wann=add===0?"heute ab ":add===1?"morgen ab ":(sk||add>6)?N[nd]+", "+(+dt.slice(8))+"."+(+dt.slice(5,7))+". ab ":N[nd]+" ab ";
+txt=(heuteZu?"Praxis geschlossen · wieder ":"Aktuell geschlossen · ")+wann+f(H[nd][0])+" Uhr";}
 b.classList.toggle("closed",!open);b.querySelector("span").textContent=txt;
 }catch(e){}
 })();

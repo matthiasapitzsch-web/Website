@@ -76,6 +76,9 @@ function build(C,now){
   var mail="[" + C.email + "](mailto:" + C.email + ")";
   var TERMIN="[Terminanfrage](terminanfrage.html#anfrage)";
   var KONTAKT="[Kontaktformular](kontakt.html)";
+  var ZUL=(C.closures||[]).filter(function(z){return now<new Date(z.to+"T23:59:59");});
+  var ZU=ZUL.map(function(z){return "**Hinweis:** "+z.text;}).join("\n");
+  var ZUSOON=ZUL.filter(function(z){return now>=new Date(new Date(z.from+"T00:00:00").getTime()-30*864e5);}).length>0;
   var RECHNER="[Zuzahlungsrechner](zuzahlungsrechner.html)";
   var call="Rufen Sie uns an unter " + tel + (C.mobile ? " (mobil: [" + C.mobile + "](tel:" + C.mobileTel + "))" : "") + ".";
   var ex6=share(PRICES.kg.c)*6+FEE;
@@ -112,8 +115,11 @@ function build(C,now){
     "Als neue Patientin oder neuer Patient nutzen Sie die " + TERMIN + " und wählen das Thema „Neupatient – Terminanfrage“. Es folgen einige kurze Fragen, zum Beispiel zur ärztlichen Verordnung, zur gewünschten Therapie und zur Dringlichkeit. Dann melden wir uns zur gewünschten Kontaktzeit bei Ihnen.",
     fu("mitbringen","ablauf","kosten"));
   add("zeiten",["oeffnungszeit","sprechzeit","praxiszeit","erreichbar","geoeffnet","geschlossen","wann habt","wann haben","wann sind","wann seid"," offen ","uhrzeit","oeffnen"," zeiten "],
-    "Unsere Praxiszeiten:\n" + C.hours + "\nAußerhalb dieser Zeiten nutzen Sie bitte das " + KONTAKT + ". Alle Zeiten finden Sie auch unter [Öffnungszeiten](oeffnungszeiten.html).",
+    (ZU?ZU+"\n\n":"") + "Unsere Praxiszeiten:\n" + C.hours + "\nAußerhalb dieser Zeiten nutzen Sie bitte das " + KONTAKT + ". Alle Zeiten finden Sie auch unter [Öffnungszeiten](oeffnungszeiten.html).",
     fu("termin","adresse","kontakt"));
+  add("urlaub",["urlaub","ferien","feiertag","weihnacht","silvester","neujahr","zwischen den jahren","betriebsferien","schliesszeit","schliessung","jahreswechsel"],
+    (ZU||"Derzeit sind keine Schließzeiten geplant.") + "\nUnsere regulären Praxiszeiten finden Sie unter [Öffnungszeiten](oeffnungszeiten.html).",
+    fu("zeiten","termin"),1.3);
   add("verordnung",["verordnung","rezept","ueberweisung","heilmittel","vom arzt","aerztlich","hausarzt"],
     "Gesetzlich Versicherte benötigen für Physiotherapie in der Regel eine ärztliche Verordnung (Heilmittelverordnung). Bringen Sie sie bitte zum ersten Termin mit. Bei Fragen dazu rufen Sie uns gern vorher an: " + tel + ".",
     fu("kosten","mitbringen","termin"));
@@ -259,7 +265,7 @@ function build(C,now){
     if(TOPIC2HM[best.id])ctx=TOPIC2HM[best.id];
     return {id:best.id,a:best.a,f:best.f};
   }
-  return {answer:answer,intro:"Guten Tag! Ich beantworte gern Ihre Fragen zu Terminen, Öffnungszeiten, Kosten und Zuzahlung, Leistungen und Anfahrt. Wählen Sie ein Thema oder schreiben Sie Ihre Frage.",
+  return {answer:answer,intro:"Guten Tag! Ich beantworte gern Ihre Fragen zu Terminen, Öffnungszeiten, Kosten und Zuzahlung, Leistungen und Anfahrt. Wählen Sie ein Thema oder schreiben Sie Ihre Frage." + (ZU&&ZUSOON?"\n\n"+ZU:""),
     chips:[["Termin vereinbaren","Wie vereinbare ich einen Termin?"],["Öffnungszeiten","Wann sind Sie erreichbar?"],["Verordnung","Brauche ich eine Verordnung?"],["Kosten und Zuzahlung","Was kostet eine Behandlung?"],["Zuzahlungsrechner","Wo kann ich meine Zuzahlung ausrechnen?"],["Hausbesuche","Kommen Sie auch nach Hause?"],["Leistungen","Welche Leistungen bieten Sie an?"],["Anfahrt","Wo finde ich Sie?"]]};
 }
 
