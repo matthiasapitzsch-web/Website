@@ -120,6 +120,7 @@ function build(C,now){
   add("urlaub",["urlaub","ferien","feiertag","weihnacht","silvester","neujahr","zwischen den jahren","betriebsferien","schliesszeit","schliessung","jahreswechsel"],
     (ZU||"Derzeit sind keine Schließzeiten geplant.") + "\nUnsere regulären Praxiszeiten finden Sie unter [Öffnungszeiten](oeffnungszeiten.html).",
     fu("zeiten","termin"),1.3);
+  if(C.access)add("barriere",["barrierefrei","rollstuhl","rollator","behindert","stufe","treppe","aufzug","gehbehinder"],C.access+" Mehr dazu unter [Anfahrt](anfahrt.html).",fu("adresse","hausbesuch"),1.3);
   add("verordnung",["verordnung","rezept","ueberweisung","heilmittel","vom arzt","aerztlich","hausarzt"],
     "Gesetzlich Versicherte benötigen für Physiotherapie in der Regel eine ärztliche Verordnung (Heilmittelverordnung). Bringen Sie sie bitte zum ersten Termin mit. Die Behandlung muss in der Regel innerhalb von 28 Tagen nach dem Ausstellungsdatum beginnen, bei dringlichem Behandlungsbedarf innerhalb von 14 Tagen. Bei Fragen dazu rufen Sie uns gern vorher an: " + tel + ".",
     fu("kosten","mitbringen","termin"));

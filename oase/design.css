@@ -668,3 +668,9 @@ html.wixb-on .cb-panel{max-height:calc(100dvh - var(--wixb) - var(--fabh) - 28px
 .reviews .head{flex-wrap:wrap;gap:18px 32px}.reviews .head h2{min-width:0;flex:1 1 320px;hyphens:auto;-webkit-hyphens:auto}
 .reviews .head{display:flex!important;align-items:flex-end;justify-content:space-between}@media(max-width:700px){.reviews .head{flex-direction:column;align-items:flex-start}.reviews .head h2{flex:none}}
 .welcome-note{margin:6px 0 26px!important}
+
+/* Barrierefreiheit (30.11.2026) */
+.access-box{margin-bottom:36px}
+.access-list{padding-left:0;list-style:none;display:grid;gap:8px;margin:12px 0 16px}
+.access-list li{position:relative;padding-left:30px}
+.access-list li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:8px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
