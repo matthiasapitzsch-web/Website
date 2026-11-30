@@ -496,3 +496,15 @@ section{padding:96px 0}
 .zzr-fab-off{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.zzr-fab,.zzr-fab:hover{transition:none;transform:none}}
 @media print{.zzr-fab{display:none}}
+
+/* Fragen-Assistent: größer und präsenter (30.11.2026) */
+.cb-fab{padding:10px 26px 10px 10px!important;gap:12px!important;font-size:18px!important;box-shadow:0 14px 30px -10px color-mix(in srgb,var(--brand) 75%,#000),0 0 0 5px color-mix(in srgb,var(--brand) 20%,transparent)!important;transition:transform .18s ease,filter .18s ease}
+.cb-fab:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.cb-fab-i{width:48px!important;height:48px!important}
+.cb-fab-i::before{inset:11px!important}
+.cb-fab-t::after{content:"Fragen? Wir helfen gern"!important;font-size:18px!important;font-weight:700!important}
+@media(prefers-reduced-motion:no-preference){.cb-fab{animation:cbring 2.4s ease-out 1.2s 3!important}}
+@keyframes cbring{0%{box-shadow:0 14px 30px -10px color-mix(in srgb,var(--brand) 75%,#000),0 0 0 0 color-mix(in srgb,var(--brand) 45%,transparent)}70%{box-shadow:0 14px 30px -10px color-mix(in srgb,var(--brand) 75%,#000),0 0 0 16px color-mix(in srgb,var(--brand) 0%,transparent)}100%{box-shadow:0 14px 30px -10px color-mix(in srgb,var(--brand) 75%,#000),0 0 0 5px color-mix(in srgb,var(--brand) 20%,transparent)}}
+@media(max-width:700px){.cb-fab{padding:8px 20px 8px 8px!important;font-size:17px!important}.cb-fab-i{width:44px!important;height:44px!important}.cb-fab-t::after{content:"Fragen?"!important;font-size:17px!important}}
+.zzr-fab{font-size:16px}
+.cb-fab{font-family:var(--font)!important}
