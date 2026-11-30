@@ -20,7 +20,7 @@ window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);
 
 /* Zuzahlung als Schwebe-Button neben dem Fragen-Assistenten (30.11.2026) */
 (function(){
-  if(/zuzahlungsrechner\.html$/.test(location.pathname))return;
+  if(!/(^|\/)(index\.html)?$/.test(location.pathname))return; /* nur auf der Startseite */
   var a=document.createElement("a");a.className="zzr-fab";a.href="zuzahlungsrechner.html";
   a.setAttribute("aria-label","Zuzahlungsrechner: Eigenanteil berechnen");
   a.innerHTML='<span class="zzr-fab-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><span class="zzr-fab-t">Zuzahlung</span>';
