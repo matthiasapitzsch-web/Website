@@ -189,10 +189,10 @@ function build(C,now){
     "Für gesetzlich Versicherte übernimmt die Krankenkasse den Großteil. Sie zahlen selbst **10 % des Kassenpreises je Behandlung** und zusätzlich " + FEETXT + ".\nBeispiel: 6 × Krankengymnastik kosten Sie " + eur(ex6) + ".\nKinder und Jugendliche unter 18 Jahren zahlen nichts. Ich kann Ihren Betrag auch direkt hier ausrechnen.",
     fu("zz","befreiung","privat"));
   add("zuzahlung",["zuzahlung","zuzahl","rezeptgebuehr","verordnungsgebuehr","pauschale"],
-    "Die gesetzliche Zuzahlung beträgt **10 % des Kassenpreises je Behandlung** plus " + FEETXT + ". Kinder und Jugendliche unter 18 Jahren sind befreit.\nSie können die Zuzahlung bei uns bar bezahlen oder gegen Rechnung, auf Wunsch auch per E-Mail. Sie erhalten eine Quittung.",
+    "Die gesetzliche Zuzahlung beträgt **10 % des Kassenpreises je Behandlung** plus " + FEETXT + ". Kinder und Jugendliche unter 18 Jahren sind befreit.\nSie können die Zuzahlung bei uns bar, mit EC-Karte oder gegen Rechnung bezahlen, die Rechnung auf Wunsch auch per E-Mail. Sie erhalten eine Quittung.",
     fu("zz","befreiung","zahlung"));
-  add("zahlung",["bar bezahl","bar zahlen","gegen rechnung","rechnung per mail","ec karte","karte zahlen","kartenzahlung","ueberweisen","wie bezahle","wie zahle","bezahlen","zahlungsart","quittung","beleg"],
-    "Die Zuzahlung können Sie bei uns bar bezahlen oder gegen Rechnung. Auf Wunsch senden wir Ihnen die Rechnung auch per E-Mail zu. Sagen Sie uns dazu einfach bei der Terminvereinbarung oder im " + KONTAKT + " Bescheid. Für Ihre Zahlung erhalten Sie eine Quittung.",
+  add("zahlung",["bar bezahl","bar zahlen","gegen rechnung","rechnung per mail","ec karte","karte zahlen","kartenzahlung","mit karte","girocard","karte bezahlen","ueberweisen","wie bezahle","wie zahle","bezahlen","zahlungsart","quittung","beleg"],
+    "Die Zuzahlung können Sie bei uns bar, mit EC-Karte (girocard) oder gegen Rechnung bezahlen. Auf Wunsch senden wir Ihnen die Rechnung auch per E-Mail zu. Sagen Sie uns dazu einfach bei der Terminvereinbarung oder im " + KONTAKT + " Bescheid. Für Ihre Zahlung erhalten Sie eine Quittung.",
     fu("kosten","zz"),1.2);
   add("befreiung",["befreiung","befreit","belastungsgrenze","chronisch","zuzahlungsbefrei","befreiungsausweis","hartz","buergergeld","rente"],
     "Von der Zuzahlung befreit sind:\n• Kinder und Jugendliche unter 18 Jahren\n• Versicherte, die ihre persönliche Belastungsgrenze erreicht haben: 2 % der jährlichen Bruttoeinnahmen, bei chronisch Kranken 1 %.\nDie Befreiung beantragen Sie bei Ihrer Krankenkasse. Bringen Sie die Befreiungsbescheinigung bitte zum Termin mit.",
