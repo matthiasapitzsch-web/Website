@@ -41,3 +41,26 @@ window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+
+/* Chatbot und Zuzahlung über dem Wix-Badge „Built on Wix Headless“ (30.11.2026) */
+(function(){
+  var H=document.documentElement,last="";
+  function lift(){
+    var f=document.querySelector(".cb-fab");if(!f)return;
+    var bn=document.getElementById("wixheadless-banner-container"),need=0;
+    if(bn){var cs=getComputedStyle(bn),r=bn.getBoundingClientRect();
+      if(cs.display!=="none"&&cs.visibility!=="hidden"&&r.height>0&&r.top<innerHeight&&r.bottom>innerHeight-220)need=Math.ceil(innerHeight-r.top+14);}
+    var had=H.classList.contains("wixb-on");if(had)H.classList.remove("wixb-on");
+    var nat=parseFloat(getComputedStyle(f).bottom)||0,fh=Math.ceil(f.getBoundingClientRect().height);
+    var on=need>nat,key=on+"|"+need+"|"+fh;
+    if(on){H.style.setProperty("--wixb",need+"px");H.style.setProperty("--fabh",fh+"px");H.classList.add("wixb-on");}
+    if(key!==last){last=key;window.dispatchEvent(new Event("resize"));}
+  }
+  function start(){
+    var n=0,t=setInterval(function(){lift();if(++n>40)clearInterval(t);},250);
+    new MutationObserver(function(){requestAnimationFrame(lift);}).observe(document.body,{childList:true,subtree:true});
+    window.addEventListener("resize",function(){requestAnimationFrame(lift);});
+    document.addEventListener("click",function(){setTimeout(lift,60);},true);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();

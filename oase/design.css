@@ -591,3 +591,9 @@ a,button{transition-property:color,background-color,border-color,box-shadow,tran
 @keyframes notice-in{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.notice{animation:none}}
 .zzr-fab{visibility:hidden}.zzr-fab.zzr-ready{visibility:visible}
+
+/* Chatbot über dem Wix-Badge */
+html.wixb-on .cb-fab{bottom:var(--wixb)!important}
+html.wixb-on .cb-panel{bottom:calc(var(--wixb) + var(--fabh) + 12px)!important}
+html.wixb-on .cb-panel{max-height:calc(100dvh - var(--wixb) - var(--fabh) - 28px)!important}
+@media(max-width:700px){body:has(.mobile-bar) .cb-panel{max-height:calc(100dvh - 166px - env(safe-area-inset-bottom))!important}}
