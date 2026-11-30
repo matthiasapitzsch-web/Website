@@ -455,3 +455,30 @@ section{padding:96px 0}
 /* Fußzeile */
 .site-footer{border-top:0!important}
 @media(max-width:700px){.hero-visual.logo-only{max-width:300px}}
+
+/* Aktuelles (30.11.2026) */
+.news[hidden]{display:none!important}
+.news-list{display:grid;gap:24px;max-width:820px}
+.news{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg,16px);padding:28px 32px;box-shadow:var(--shadow-1,none);scroll-margin-top:96px}
+.news h2{font-size:clamp(24px,2.4vw,30px)!important;margin:6px 0 12px;line-height:1.2}
+.news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;font-size:15px;color:var(--muted)}
+.news-cat{display:inline-block;background:var(--soft);color:var(--brand);font-weight:650;font-size:13.5px;padding:3px 12px;border-radius:999px}
+.news-body p{margin:0 0 12px}.news-body ul{margin:0 0 14px;padding-left:22px}.news-body li{margin:4px 0}
+.news-body a{color:var(--brand);font-weight:600}
+.news-social{margin-top:28px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.news-teaser{color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:24px 26px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.news-teaser:hover{transform:translateY(-3px);box-shadow:var(--shadow-2,none);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.news-teaser h3{font-size:20px;margin:10px 0 8px;line-height:1.25}
+.news-teaser p{color:var(--muted);margin:0 0 14px;flex:1}
+.news-teaser .more{color:var(--brand);font-weight:650}
+.news-teaser .more::after{content:" →"}
+@media(max-width:900px){.news-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.news{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){.news-teaser,.news-teaser:hover{transition:none;transform:none}}
+/* Kopfzeile mit Menüpunkt Aktuelles: etwas enger */
+@media(min-width:1061px){.site-header nav{gap:11px!important}.brand span{font-size:17px!important}}
+@media(min-width:821px) and (max-width:1060px){.brand span{display:none!important}}
+@media(min-width:821px) and (max-width:920px){.site-header nav{gap:10px!important}.site-header nav>a,.site-header .has-sub>a{font-size:14.5px!important}.bar>.btn-sm{padding:9px 14px!important}}
+.news-teaser{justify-content:flex-start!important}.news .news-meta{margin:0!important}.news-teaser h3{margin:12px 0 8px!important}.news-social{max-width:none!important}
+.news-teaser .news-meta{flex:none!important}
