@@ -121,7 +121,7 @@ function build(C,now){
     (ZU||"Derzeit sind keine Schließzeiten geplant.") + "\nUnsere regulären Praxiszeiten finden Sie unter [Öffnungszeiten](oeffnungszeiten.html).",
     fu("zeiten","termin"),1.3);
   add("verordnung",["verordnung","rezept","ueberweisung","heilmittel","vom arzt","aerztlich","hausarzt"],
-    "Gesetzlich Versicherte benötigen für Physiotherapie in der Regel eine ärztliche Verordnung (Heilmittelverordnung). Bringen Sie sie bitte zum ersten Termin mit. Bei Fragen dazu rufen Sie uns gern vorher an: " + tel + ".",
+    "Gesetzlich Versicherte benötigen für Physiotherapie in der Regel eine ärztliche Verordnung (Heilmittelverordnung). Bringen Sie sie bitte zum ersten Termin mit. Die Behandlung muss in der Regel innerhalb von 28 Tagen nach dem Ausstellungsdatum beginnen, bei dringlichem Behandlungsbedarf innerhalb von 14 Tagen. Bei Fragen dazu rufen Sie uns gern vorher an: " + tel + ".",
     fu("kosten","mitbringen","termin"));
   add("privat",["privat","selbstzahler","selbst zahl","beihilfe"," pkv "],
     "Bitte nehmen Sie telefonisch (" + tel + ") oder über das " + KONTAKT + " Kontakt mit uns auf und nennen Sie, dass Sie Privatzahler sind. Wir klären die Einzelheiten und die Abrechnung gemeinsam mit Ihnen. Für einen Termin nutzen Sie die " + TERMIN + ".",
@@ -148,7 +148,7 @@ function build(C,now){
     "Der erste Termin: Zuerst sprechen wir über Ihre Beschwerden und Ziele. Danach untersuchen wir Ihre Beweglichkeit und besprechen, wie die Behandlung aussehen soll. Wo es sinnvoll ist, bekommen Sie Übungen für zuhause mit.",
     fu("mitbringen","termin"));
   add("absage",["absag","verschieb","stornier","verhindert","nicht kommen","umbuchen","termin aendern","termin abmelden","sage ich ab","sage ab","absagen"],
-    "Bitte sagen Sie Termine so früh wie möglich ab, telefonisch (" + tel + ") oder über die " + TERMIN + " mit dem Thema „Terminverschiebung/Terminabsage“. Wählen Sie im Kalender den betroffenen Termin und nennen Sie uns in der Nachricht gern einen neuen Wunschtermin.",
+    "Bitte sagen Sie Termine so früh wie möglich ab, telefonisch (" + tel + ") oder über die " + TERMIN + " mit dem Thema „Terminverschiebung/Terminabsage“. Wählen Sie im Kalender den betroffenen Termin und nennen Sie uns in der Nachricht gern einen neuen Wunschtermin.\nBitte sagen Sie Termine mindestens 24 Stunden vorher ab. Termine, die nicht rechtzeitig abgesagt werden, stellen wir mit 25 € in Rechnung, da wir den Behandlungsplatz so kurzfristig nicht neu vergeben können.",
     fu("zeiten","kontakt"),1.2);
   add("kinder",[" kind","baby","saeugling","jugendlich","tochter","sohn","entwicklung"],
     "Ja, wir behandeln Kinder und Erwachsene. Die Bobath-Therapie (KG ZNS) unterstützt die Bewegungsentwicklung bei Kindern und die Bewegungsfähigkeit bei Erwachsenen mit neurologischen Erkrankungen. Für Kinder und Jugendliche unter 18 Jahren fällt keine Zuzahlung an. Mehr dazu: [KG ZNS Bobath](bobath.html).",
