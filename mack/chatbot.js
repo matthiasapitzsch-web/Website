@@ -259,7 +259,7 @@ function build(C,now){
     if(TOPIC2HM[best.id])ctx=TOPIC2HM[best.id];
     return {id:best.id,a:best.a,f:best.f};
   }
-  return {answer:answer,intro:"Guten Tag! Ich beantworte gern Fragen rund um " + C.name + ": Termine, Zeiten, Kosten und Zuzahlung, Leistungen und Anfahrt. Wählen Sie ein Thema oder schreiben Sie Ihre Frage.",
+  return {answer:answer,intro:"Guten Tag! Ich beantworte gern Ihre Fragen zu Terminen, Öffnungszeiten, Kosten und Zuzahlung, Leistungen und Anfahrt. Wählen Sie ein Thema oder schreiben Sie Ihre Frage.",
     chips:[["Termin vereinbaren","Wie vereinbare ich einen Termin?"],["Öffnungszeiten","Wann sind Sie erreichbar?"],["Verordnung","Brauche ich eine Verordnung?"],["Kosten und Zuzahlung","Was kostet eine Behandlung?"],["Zuzahlungsrechner","Wo kann ich meine Zuzahlung ausrechnen?"],["Hausbesuche","Kommen Sie auch nach Hause?"],["Leistungen","Welche Leistungen bieten Sie an?"],["Anfahrt","Wo finde ich Sie?"]]};
 }
 
