@@ -518,3 +518,63 @@ section{padding:96px 0}
 .zzr-fab{height:52px;padding:0 18px 0 9px;font-size:16px}
 @media(max-width:700px){.zzr-fab{height:48px}}
 @media(min-width:1101px){.site-header nav{gap:2px!important}.site-header nav>a,.site-header .has-sub>a{padding:8px 11px!important}}
+:root{--warm:#e0a46b;--warm-ink:#94531f;--alt:#f4ebdd}
+@media not (prefers-color-scheme:dark){:root{--bg:#faf5ee;--paper:#fffdf9;--line:#ebdfcf;--ink:#22262a;--muted:#62594f;--soft:#e6f1f5;--deep:color-mix(in srgb,var(--brand) 62%,#24170c)}}
+@media(prefers-color-scheme:dark){:root{--warm:#c98a55;--warm-ink:#f0b788;--alt:var(--paper)}}
+
+/* ==========================================================
+   Warmes Design und Übergänge (30.11.2026)
+   ========================================================== */
+@media(prefers-color-scheme:light),(prefers-color-scheme:no-preference){
+:root{--shadow-1:0 1px 2px rgba(74,48,24,.06),0 8px 24px -12px rgba(74,48,24,.22);--shadow-2:0 2px 6px rgba(74,48,24,.07),0 22px 44px -20px rgba(74,48,24,.34)}
+}
+body{background:var(--bg)}
+
+/* Einstieg: warmes Licht */
+.hero{background:radial-gradient(900px 480px at 88% 6%,color-mix(in srgb,var(--warm) 26%,transparent),transparent 70%),radial-gradient(620px 360px at 4% 22%,color-mix(in srgb,var(--brand) 9%,transparent),transparent 70%),var(--bg)!important}
+.sub{background:radial-gradient(900px 380px at 92% 0%,color-mix(in srgb,var(--warm) 22%,transparent),transparent 70%),var(--bg)!important}
+.hero-visual.logo-only{background:linear-gradient(160deg,color-mix(in srgb,var(--warm) 22%,var(--paper)),color-mix(in srgb,var(--brand) 6%,var(--paper)))!important;border-color:color-mix(in srgb,var(--warm) 30%,var(--line))!important}
+.eyebrow{color:var(--warm-ink)!important}
+
+/* Weiche Übergänge zwischen Abschnitten statt harter Kanten */
+#leistungen,#team,#kontakt,#aktuelles,.einblicke,#karriere{background:var(--bg)!important}
+#anlaesse{background:linear-gradient(180deg,var(--bg),var(--alt) 90px,var(--alt) calc(100% - 90px),var(--bg))!important;border:0!important}
+.statement{background:transparent!important}
+
+/* Dunkle Flächen: abgerundet und eingerückt, warm getönt */
+.band{background:linear-gradient(150deg,var(--deep),color-mix(in srgb,var(--deep) 82%,var(--warm)))!important;border-radius:40px;margin:0 clamp(0px,2vw,28px)}
+.zzr-tz{background:linear-gradient(150deg,var(--deep),color-mix(in srgb,var(--deep) 80%,var(--warm)))!important}
+.zzr-tz::after{background:radial-gradient(circle,color-mix(in srgb,var(--warm) 40%,transparent),transparent 70%)!important}
+@media(max-width:700px){.band{border-radius:28px;margin:0 8px}}
+
+/* Karten: warm, mit sanftem Anheben */
+.svc .ico{background:color-mix(in srgb,var(--warm) 18%,var(--paper))!important;color:var(--brand)!important}
+.news-cat{background:color-mix(in srgb,var(--warm) 20%,var(--paper))!important;color:var(--warm-ink)!important}
+.svc,.news-teaser,.case,.mini-steps li,.reason,.qa,.teaser,.fact,.job-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,background-color .35s ease!important}
+.case:hover,.mini-steps li:hover,.fact:hover,.job-card:hover{transform:translateY(-3px)!important;box-shadow:var(--shadow-2)!important}
+.shots img{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+.shots figure:hover img{transform:translateY(-4px) scale(1.01);box-shadow:var(--shadow-2)!important}
+a,button{transition-property:color,background-color,border-color,box-shadow,transform,opacity;transition-duration:.2s;transition-timing-function:ease}
+
+/* Einblenden beim Scrollen: etwas weicher, mit leichtem Zoom */
+.reveal{transform:translateY(22px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--d,0s)!important}
+.reveal.in{transform:none}
+
+/* Seitenwechsel: sanft überblenden (View Transitions), Kopfzeile bleibt stehen */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:kopf}
+::view-transition-old(root){animation:vt-out .22s ease both}
+::view-transition-new(root){animation:vt-in .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+
+/* Kopfzeile: warm */
+.site-header{background:color-mix(in srgb,var(--paper) 88%,transparent)!important}
+@media(min-width:821px){.site-header nav>a:hover,.site-header .has-sub>a:hover,.site-header .has-sub:focus-within>a{background-color:color-mix(in srgb,var(--warm) 20%,var(--paper))!important;color:var(--ink)!important}}
+
+/* Bewegung reduzieren: alles ruhig */
+@media(prefers-reduced-motion:reduce){
+.reveal{transform:none!important;transition:none!important}
+.svc,.news-teaser,.case,.mini-steps li,.fact,.job-card,.shots img{transition:none!important;transform:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+}
