@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://physiotherapiemack.de/sitemap.xml
+Sitemap: https://headless-ddoctcdsutp-physiotherapiemack-1412.wix-site-host.com/sitemap.xml
