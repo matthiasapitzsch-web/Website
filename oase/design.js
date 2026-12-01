@@ -64,3 +64,16 @@ window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+
+/* Öffnungszeiten: heutigen Tag markieren (01.12.2026) */
+(function(){
+  var lists=document.querySelectorAll("ul.dl");if(!lists.length)return;
+  var tag;try{tag=new Intl.DateTimeFormat("de-DE",{weekday:"long",timeZone:"Europe/Berlin"}).format(new Date());}catch(e){return;}
+  [].forEach.call(lists,function(ul){
+    [].forEach.call(ul.children,function(li){
+      var b=li.querySelector("b");if(!b||b.textContent.trim()!==tag)return;
+      li.classList.add("heute");li.setAttribute("aria-current","date");
+      var s=document.createElement("span");s.className="heute-tag";s.textContent="heute";b.appendChild(s);
+    });
+  });
+})();
