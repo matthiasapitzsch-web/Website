@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Physiotherapie Mack">
 <meta property="og:title" content="Kontakt – Physiotherapie Mack in Göttingen">
 <meta property="og:description" content="Kontakt zu Physiotherapie Mack in Göttingen: Telefon 0551 93040, E-Mail physiotherapie.mack@web.de und Kontaktformular.">
-<meta property="og:image" content="https://static.wixstatic.com/media/6f99ef_59cfc8f63dfd4265bea66470454ac09e~mv2.png">
+<meta property="og:image" content="https://headless-ddoctcdsutp-physiotherapiemack-1412.wix-site-host.com/img/6f99ef_59cfc8f63dfd4265bea66470454ac09e-mv2.png">
 <meta property="og:url" content="https://headless-ddoctcdsutp-physiotherapiemack-1412.wix-site-host.com/kontakt.html">
 <link rel="preload" href="fonts/sourcesans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -81,6 +81,7 @@ return fetch('https://www.wixapis.com/oauth2/token',{method:'POST',headers:{'Con
 .then(function(d){if(!d.access_token)throw new Error('token');token=d.access_token;return token;});
 }
 function send(data){
+if(/(^|\.)physiotherapiemack\.de$/i.test(location.hostname)){return fetch('anfrage.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form:'kontakt',data:data})});}
 return getToken().then(function(tk){
 return fetch('https://www.wixapis.com/form-submission-service/v4/submissions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':tk},body:JSON.stringify({submission:{formId:FORM_ID,submissions:data}})});
 });
