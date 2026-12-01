@@ -178,7 +178,7 @@ grid.addEventListener('click',function(e){var b=e.target.closest?e.target.closes
 
 prev.addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);render();});
 next.addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render();});
-topic.addEventListener('change',toggle);
+topic.addEventListener('change',toggle);try{var an=new URLSearchParams(location.search).get('anliegen');var MAP={neu:'Neupatient – Terminanfrage',praxis:'Terminvereinbarung (Praxis)',hausbesuch:'Terminvereinbarung (Hausbesuch)',absage:'Terminverschiebung/Terminabsage (Praxis)','absage-hausbesuch':'Terminverschiebung/Terminabsage (Hausbesuch)'};if(an&&MAP[an]){topic.value=MAP[an];topic.dispatchEvent(new Event('change'));}}catch(e){}
 [].slice.call(form.querySelectorAll('input[name=n_verordnung],input[name=n_status]')).forEach(function(r){r.addEventListener('change',neuUpdate);});
 form.addEventListener('reset',function(){setTimeout(function(){sel=null;timeWrap.hidden=true;toggle();},0);});
 try{var q=new URLSearchParams(window.location.search).get('thema');if(q==='neu'){topic.value='Neupatient – Terminanfrage';}}catch(e){}
