@@ -862,3 +862,62 @@ a:not(#_){color:#000!important;text-decoration:underline}
 }
 /* Oase: Schritt-Nummern weiß auf Kirschrot (Kontrast) */
 @media not (prefers-color-scheme:dark){.band .step .n{color:#fff!important}}
+
+/* ==========================================================
+   Verläufe und Farben (01.12.2026, Skill: color-expert)
+   Oase: Quellwasser trifft Sand. Hell wird wärmer (Sand),
+   dunkel wird kühler und satter (Tiefgrün zu Wasserblau).
+   Verläufe in OKLCH, damit die Mitte nicht vergraut.
+   ========================================================== */
+:root{
+--g-hero:linear-gradient(170deg,#e6f5f2 0%,#f1f7f3 55%,#f6efdf 100%);
+--g-glow:radial-gradient(closest-side,rgba(14,107,98,.18),rgba(14,107,98,0));
+--g-deep:linear-gradient(140deg,#0b3530 0%,#0c4a47 55%,#0d5f63 100%);
+--g-rx:linear-gradient(135deg,#13877a,#0b4f48);
+--g-soft:linear-gradient(180deg,#ffffff 0%,#eef6f2 100%);
+--g-btn:linear-gradient(180deg,#127a70,#0e6b62);
+}
+@supports (background:linear-gradient(in oklch,red,blue)){:root{
+--g-hero:linear-gradient(in oklch 170deg,oklch(96.5% .028 180) 0%,oklch(97.2% .014 155) 55%,oklch(95.5% .032 85) 100%);
+--g-glow:radial-gradient(in oklch closest-side,oklch(60% .09 178 / .2),oklch(90% .04 170 / 0));
+--g-deep:linear-gradient(in oklch 140deg,oklch(29% .055 172) 0%,oklch(36% .065 185) 55%,oklch(44% .07 200) 100%);
+--g-rx:linear-gradient(in oklch 135deg,oklch(56% .1 178),oklch(38% .07 168));
+--g-soft:linear-gradient(in oklch 180deg,oklch(100% 0 0) 0%,oklch(97% .014 165) 100%);
+--g-btn:linear-gradient(in oklch 180deg,oklch(52% .09 178),oklch(46% .085 180));
+}}
+@media (prefers-color-scheme:dark){:root{
+--g-hero:linear-gradient(170deg,#0f2a28 0%,#0b201f 55%,#14211a 100%);
+--g-glow:radial-gradient(closest-side,rgba(92,199,181,.18),rgba(92,199,181,0));
+--g-deep:linear-gradient(140deg,#092522 0%,#0b3533 55%,#0d4548 100%);
+--g-rx:linear-gradient(135deg,#8fe0d0,#5cc7b5);
+--g-soft:linear-gradient(180deg,#102a28 0%,#0e2422 100%);
+--g-btn:linear-gradient(180deg,#76d6c6,#5cc7b5);
+}}
+/* Einstieg und Unterseiten-Kopf: Lichtverlauf, Schein hinter dem Logo */
+.hero,.sub{background:var(--g-hero)!important}
+.hero-side{position:relative}
+.hero-side::before{content:"";position:absolute;inset:-12% -10%;background:var(--g-glow);z-index:-1;pointer-events:none}
+.hero-grid{position:relative;z-index:0}
+/* Rezept-Kürzel: Verlauf in der Schrift (groß, daher gut lesbar) */
+.svc .num:not(#_),.eyebrow.rx:not(#_){background:var(--g-rx)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:var(--rx);padding-bottom:.08em}
+.svc-grid>.svc:hover .num{-webkit-text-fill-color:transparent}
+.svc-grid>.svc[href="hausbesuche.html"] .ico{color:var(--rx)!important}
+/* Zeilen der Leistungsliste: Verlauf beim Überfahren */
+.svc-grid>.svc:hover,.svc-grid>.svc:focus-visible{background:linear-gradient(90deg,var(--soft),transparent 85%)!important}
+/* Dunkle Flächen: tiefer Verlauf statt Einfarbigkeit */
+.band,.zzr-tz{background:var(--g-deep)!important}
+.band .step{border-top-color:rgba(255,255,255,.28)!important}
+/* Helle Abschnitte und Fußzeile: sanfter Übergang */
+#anlaesse{background:var(--g-soft)!important}
+.site-footer{background:var(--g-soft)!important}
+.facts,.svc-grid{background:linear-gradient(180deg,var(--paper),color-mix(in oklab,var(--paper) 92%,var(--soft)))!important}
+/* Hauptbuttons: leichte Wölbung durch Verlauf */
+.btn:not(.ghost):not(.btn-sm){background-image:var(--g-btn)}
+.btn.btn-sm{background-image:var(--g-btn)}
+.btn:not(.ghost):hover{filter:brightness(1.07) saturate(1.05)}
+.zzr-tz .btn{background-image:none!important}
+@media print{.hero,.sub,.band,.zzr-tz,#anlaesse,.site-footer{background:#fff!important}.svc .num,.eyebrow.rx{-webkit-text-fill-color:#000;background:none}.hero-side::before{display:none}}
+/* Einstieg läuft weich in den Seitenhintergrund aus */
+.hero,.sub{background:linear-gradient(180deg,transparent 72%,var(--bg)),var(--g-hero)!important}
+.svc .num:not(#_){justify-self:start;width:max-content}
+.eyebrow.rx:not(#_){display:inline-block!important}
