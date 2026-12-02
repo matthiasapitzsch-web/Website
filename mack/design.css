@@ -934,3 +934,37 @@ a:not(#_){color:#000!important;text-decoration:underline}
 .cb-rueck{display:inline-block;margin-top:14px;font-size:15px;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.kf-opt span{padding:8px 13px;font-size:14px}}
 main>section.hero,main>section.zzr-teaser{overflow-x:clip}
+/* unslop (Feinschliff): ruhig, sorgfältig, nahbar. Nach unslop von Damir Sokolovsky (@heydamir), CC BY 4.0 */
+/* 1+2: keine Leuchtflecken, keine Farbverläufe auf Flächen */
+.hero-side:not(#_),.hero-side:not(#_)::after{background:none!important}
+.hero-side:not(#_)::before{display:none!important}
+.band:not(#_),.zzr-tz:not(#_){background:var(--deep)!important}
+.band:not(#_)::before,.band:not(#_)::after,.zzr-tz:not(#_)::before,.zzr-tz:not(#_)::after{display:none!important}
+/* 3: keine Verlaufsschrift */
+.svc .num:not(#_),.eyebrow.rx:not(#_){background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--brand)!important}
+/* 4: einfarbige Knöpfe */
+.btn:not(.ghost):not(#_){background-image:none!important;background-color:var(--brand)!important}
+.btn:not(.ghost):not(#_):hover{background-color:color-mix(in oklch,var(--brand) 86%,#000)!important}
+.zzr-tz .btn:not(#_){background-color:#fff!important;color:var(--deep)!important}
+.zzr-tz .btn:not(#_):hover{background-color:#eef4f7!important}
+/* 5+7: Gewichte 400 bis 600, kein negativer Abstand bei kleiner Schrift */
+:is(h1,h2,h4,b,strong,.brand span,.sub-menu a,.fact b,.svc .num,.svc .more,.step .n,.role,.sub-text a,.rv-num,.heute-tag,.addr a,.foot-brand,.cb-fab-i,.cb-head strong,.big,.big em,.skip):not(#_){font-weight:600!important}
+:is(.brand span,.btn,.fact b,h3,.sub-menu a):not(#_){letter-spacing:0!important}
+/* 6: Fußzeilen-Überschriften in normaler Schreibweise */
+.foot-col h4:not(#_){text-transform:none!important;letter-spacing:0!important;font-size:14px!important;color:var(--ink)!important}
+/* 8: Schriftgrößen auf eine Skala */
+:is(.btn-sm,figcaption,.rv-note,.news-cat):not(#_){font-size:14px!important}
+:is(.open-badge span,.fact span):not(#_){font-size:15px!important}
+:is(.head .sub-text,.sub-text a,.contact-info .sub-text,.card .sub-text):not(#_){font-size:17px!important}
+.heute-tag:not(#_){font-size:12px!important}
+:is(.step h3,.card h3):not(#_){font-size:21px!important}
+/* 9: ein Akzent (Blau); Gelb nur noch für die Bewertungssterne */
+.progress:not(#_),.svc:not(#_)::before,.eyebrow:not(#_)::before{background-color:var(--brand)!important}
+.step .n:not(#_){background:#fff!important;color:var(--deep)!important}
+.rv-card:not(#_){border-left-color:var(--line)!important}
+.dl li.heute:not(#_){box-shadow:inset 3px 0 0 var(--brand)!important}
+/* 10+11: nur der Kopfbereich blendet ein, kein pulsierender Chat-Knopf */
+.reveal:not(.hero .reveal):not(#_){opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+.cb-fab:not(#_){animation:none!important}
+/* Überschrift: längerer Text, ruhigere Größe */
+.hero h1:not(#_){font-size:clamp(36px,4.6vw,60px)!important;line-height:1.08!important;max-width:15ch}
