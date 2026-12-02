@@ -1,0 +1,84 @@
+/* Kurzformulare: Rückruf-Wunsch und Schnellbewerbung.
+   Beide senden über das Wix-Kontaktformular der Praxis (gleiche Benachrichtigung ans Praxispostfach)
+   und kennzeichnen die Nachricht mit [Rückruf] bzw. [Schnellbewerbung]. */
+(function(){
+"use strict";
+var CLIENT_ID=document.documentElement.getAttribute("data-wix-client")||"f9da01b0-389a-4f6b-9d95-600e881eedcf";
+var token=null;
+function getToken(){
+  if(token)return Promise.resolve(token);
+  return fetch("https://www.wixapis.com/oauth2/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:CLIENT_ID,grantType:"anonymous"})})
+    .then(function(r){return r.json();})
+    .then(function(d){if(!d.access_token)throw new Error("token");token=d.access_token;return token;});
+}
+function submit(formId,data){
+  return getToken().then(function(tk){
+    return fetch("https://www.wixapis.com/form-submission-service/v4/submissions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":tk},body:JSON.stringify({submission:{formId:formId,submissions:data}})});
+  });
+}
+function mailOk(a){return /^[^\s@,;:<>()\[\]\\]+@[a-z0-9äöüß-]+(\.[a-z0-9äöüß-]+)*\.[a-zäöü]{2,}$/i.test(a)&&a.indexOf("..")===-1;}
+function phoneOk(p){var d=p.replace(/[^\d]/g,"");return d.length>=6&&d.length<=16&&/^[+\d\s()\/-]+$/.test(p);}
+
+[].forEach.call(document.querySelectorAll("form.kf"),function(form){
+  var kind=form.getAttribute("data-kind");
+  var formId=form.getAttribute("data-form");
+  var tel=form.getAttribute("data-tel")||"";
+  var msg=form.querySelector(".kf-msg");
+  var btn=form.querySelector("button[type=submit]");
+  function show(t,cls){msg.textContent=t;msg.className="kf-msg "+(cls||"");}
+  function v(n){var el=form.elements[n];return el&&el.value?String(el.value).trim():"";}
+  function checked(n){return [].filter.call(form.querySelectorAll("input[name='"+n+"']"),function(i){return i.checked;}).map(function(i){return i.value;});}
+  function mark(el,bad){if(!el)return;if(bad)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid");}
+  form.addEventListener("input",function(e){if(e.target&&e.target.removeAttribute)e.target.removeAttribute("aria-invalid");});
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(form.elements["website"]&&form.elements["website"].value)return;
+    var first=v("first"),last=v("last"),phone=v("phone"),mail=v("email");
+    var miss=[];
+    mark(form.elements["first"],!first);if(!first)miss.push(form.elements["first"]);
+    mark(form.elements["last"],!last);if(!last)miss.push(form.elements["last"]);
+    mark(form.elements["phone"],!phoneOk(phone));if(!phoneOk(phone))miss.push(form.elements["phone"]);
+    mark(form.elements["email"],!mailOk(mail));if(!mailOk(mail))miss.push(form.elements["email"]);
+    var lines=[],noUmfang=false;
+    if(kind==="rueckruf"){
+      var zeit=checked("zeit")[0]||"egal";
+      lines.push("[Rückruf] Bitte zurückrufen: "+phone);
+      lines.push("Zeitfenster: "+zeit);
+      if(v("anliegen"))lines.push("Anliegen: "+v("anliegen"));
+      if(v("note"))lines.push("Nachricht: "+v("note"));
+    }else{
+      var umfang=checked("umfang");
+      var erf=checked("erfahrung")[0]||"";
+      if(!umfang.length){noUmfang=true;miss.push(form.querySelector("input[name='umfang']"));}
+      lines.push("[Schnellbewerbung] Physiotherapeut:in (m/w/d)");
+      lines.push("Telefon: "+phone);
+      lines.push("Umfang: "+(umfang.join(", ")||"–"));
+      if(erf)lines.push("Berufserfahrung: "+erf);
+      if(v("start"))lines.push("Start: "+v("start"));
+      if(v("skills"))lines.push("Schwerpunkte/Fortbildungen: "+v("skills"));
+      if(v("note"))lines.push("Nachricht: "+v("note"));
+    }
+    var consent=form.elements["consent"]&&form.elements["consent"].checked;
+    if(miss.length||!consent){
+      if(noUmfang&&miss.length===1&&consent)show("Bitte wähle aus, welcher Umfang für dich in Frage kommt.","err");
+      else show(kind==="rueckruf"?"Bitte geben Sie Ihren Namen, eine erreichbare Telefonnummer und Ihre E-Mail-Adresse an und stimmen Sie der Verwendung Ihrer Angaben zu.":"Bitte gib deinen Namen, eine Telefonnummer und deine E-Mail-Adresse an, wähle den Umfang und stimme der Verwendung deiner Angaben zu.","err");
+      if(miss[0]&&miss[0].focus)miss[0].focus();
+      return;
+    }
+    var data={first_name_a1c2:first,last_name_b3d4:last,email_c5e6:mail,phone_d7f8:phone,message_e9a0:lines.join("\n"),privacy_consent_f1b2:true};
+    btn.disabled=true;show("Wird gesendet …","");
+    submit(formId,data).then(function(r){
+      if(r.ok)return r;
+      delete data.phone_d7f8;            // Telefonformat abgelehnt: Nummer steht ohnehin in der Nachricht
+      return submit(formId,data);
+    }).then(function(r){
+      if(!r.ok)throw new Error("submit");
+      form.reset();
+      show(kind==="rueckruf"?"Vielen Dank! Wir rufen Sie zu unseren Praxiszeiten so bald wie möglich zurück.":"Danke für deine Bewerbung! Wir melden uns in den nächsten Tagen telefonisch bei dir.","ok");
+    }).catch(function(){
+      show((kind==="rueckruf"?"Das Senden hat leider nicht geklappt. Bitte rufen Sie uns an: ":"Das Senden hat leider nicht geklappt. Ruf uns gern an: ")+tel+".","err");
+    }).then(function(){btn.disabled=false;});
+  });
+});
+})();

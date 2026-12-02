@@ -233,8 +233,8 @@ function build(C,now){
   add("adresse",["adresse","anfahrt","wo sind","wo seid","wo finde","wo liegt","parkplatz","parken","standort","wegbeschreibung","anreise","hinkommen","wie komme ich","bus","navi"],
     C.name + "\n" + C.address + "\nKarte und Anfahrt: [So finden Sie uns](anfahrt.html)." + (C.access?" Die Praxis hat einen rollstuhlgerechten Parkplatz und Eingang.":""),
     fu("offen","barriere","termin"));
-  add("kontakt",["telefon","anruf","nummer","e mail"," mail ","kontakt","erreichen","whatsapp","schreiben","anrufen","rueckruf"],
-    "So erreichen Sie uns:\nTelefon: " + tel + (C.mobile ? "\nMobil: [" + C.mobile + "](tel:" + C.mobileTel + ")" : "") + "\nE-Mail: " + mail + "\nOder über das " + KONTAKT + ". Während der Behandlungen können wir nicht immer sofort ans Telefon gehen; über das Formular geht Ihre Nachricht nicht verloren.",
+  add("kontakt",["telefon","anruf","nummer","zurueckrufen","ruft mich","e mail"," mail ","kontakt","erreichen","whatsapp","schreiben","anrufen","rueckruf"],
+    "So erreichen Sie uns:\nTelefon: " + tel + (C.mobile ? "\nMobil: [" + C.mobile + "](tel:" + C.mobileTel + ")" : "") + "\nE-Mail: " + mail + "\nOder über das " + KONTAKT + ". Während der Behandlungen können wir nicht immer sofort ans Telefon gehen; über das Formular geht Ihre Nachricht nicht verloren.\nOder Sie [fordern einen Rückruf an](kontakt.html#rueckruf), dann melden wir uns bei Ihnen.",
     fu("offen","termin"));
   add("leistungen",["leistung","angebot","was bieten","was machen sie","behandlungen","therapieformen","spezialisier","schwerpunkt","welche therapie"],
     "Unsere Schwerpunkte:\n• [Krankengymnastik (KG)](kg.html)\n• [Manuelle Therapie (MT)](mt.html)\n• [Manuelle Lymphdrainage (MLD)](mld.html)\n• [KG ZNS Bobath](bobath.html) für Kinder und Erwachsene\n• [CMD – Kiefer](cmd.html)\n• [Haus- und Heimbesuche](hausbesuche.html)\nDazu Klassische Massage, Wärme- und Kältetherapie, Elektrotherapie und Kompressionsbandagierung, wenn sie verordnet sind.",
@@ -267,7 +267,7 @@ function build(C,now){
     "Neuigkeiten aus der Praxis, zum Beispiel Schließzeiten oder Stellenangebote, finden Sie unter [Aktuelles](aktuelles.html).",
     fu("zeiten","termin"));
   add("karriere",["stelle","stellenangebot","bewerb","karriere","arbeiten bei"," job","ausbildung","praktikum","mitarbeiter"],
-    "Wir suchen Verstärkung: Physiotherapeut:in (m/w/d). Alle Informationen und Kontakt für Bewerbungen finden Sie unter [Karriere](karriere.html).",fu("kontakt"));
+    "Wir suchen Verstärkung: Physiotherapeut:in (m/w/d). Alle Informationen finden Sie unter [Karriere](karriere.html). Bewerben geht auch in einer Minute über die [Schnellbewerbung](karriere.html#schnellbewerbung).",fu("kontakt"));
   add("recht",["datenschutz","impressum","dsgvo"," daten ","cookie"],
     "Rechtliche Hinweise finden Sie im [Impressum](impressum.html) und in der [Datenschutzerklärung](datenschutz.html). Dieser Assistent speichert Ihre Eingaben nicht und überträgt sie nirgendwohin.");
   add("gruss",["hallo","guten tag","guten morgen","guten abend","moin","servus"," hi ","hey"],

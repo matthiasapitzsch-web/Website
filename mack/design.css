@@ -918,3 +918,19 @@ a:not(#_){color:#000!important;text-decoration:underline}
 .eyebrow.rx:not(#_){display:inline-block!important}
 /* Status geschlossen: rot */
 .open-badge.closed i{background:#d63b3b!important;box-shadow:0 0 0 4px rgba(214,59,59,.2)!important}
+/* Kurzformulare: Rückruf und Schnellbewerbung */
+.kf-sec .kf-card{max-width:820px;margin:0 auto;padding:clamp(24px,4vw,44px)}
+.kf-head h2{margin:.2em 0 .3em}.kf-head .sub-text{margin:0 0 22px;max-width:62ch}
+.kf-set{border:0;padding:0;margin:0;min-width:0}.kf-set legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}
+.kf-opts{display:flex;flex-wrap:wrap;gap:8px}
+.kf-opt{position:relative;cursor:pointer}.kf-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.kf-opt span{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.kf-opt input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--brand-ink,#fff)}
+.kf-opt input:focus-visible+span{outline:3px solid var(--accent,#c60);outline-offset:2px}
+.kf-opt:hover span{border-color:var(--brand)}
+.kf [aria-invalid="true"]{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.kf-msg{margin:12px 0 0;font-weight:600}.kf-msg.ok{color:#1e7b4a}.kf-msg.err{color:#b3261e}
+.kf select{width:100%}
+.cb-rueck{display:inline-block;margin-top:14px;font-size:15px;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.kf-opt span{padding:8px 13px;font-size:14px}}
+main>section.hero,main>section.zzr-teaser{overflow-x:clip}
