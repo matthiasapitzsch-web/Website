@@ -916,3 +916,5 @@ a:not(#_){color:#000!important;text-decoration:underline}
 .hero,.sub{background:linear-gradient(180deg,transparent 72%,var(--bg)),var(--g-hero)!important}
 .svc .num:not(#_){justify-self:start;width:max-content}
 .eyebrow.rx:not(#_){display:inline-block!important}
+/* Status geschlossen: rot */
+.open-badge.closed i{background:#d63b3b!important;box-shadow:0 0 0 4px rgba(214,59,59,.2)!important}
