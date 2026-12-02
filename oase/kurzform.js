@@ -1,10 +1,17 @@
 /* Kurzformulare: Rückruf-Wunsch und Schnellbewerbung.
-   Beide senden über das Wix-Kontaktformular der Praxis (gleiche Benachrichtigung ans Praxispostfach)
-   und kennzeichnen die Nachricht mit [Rückruf] bzw. [Schnellbewerbung]. */
+   Jedes sendet an ein eigenes Wix-Formular ("Rückruf-Wunsch" bzw. "Bewerbung"), damit der Formularname
+   im Betreff der Benachrichtigung an die Praxis steht. Die Nachricht beginnt zusätzlich mit [Rückruf] bzw. [Schnellbewerbung]. */
 (function(){
 "use strict";
 // Jede Praxis hat bei Wix eine eigene Client-ID; sie gehört zum jeweiligen Formular.
-var CLIENTS={"07473774-3c78-4b2c-8d7d-aa1201ab2622":"f9da01b0-389a-4f6b-9d95-600e881eedcf","289d3fc0-8af3-415e-b2ad-3e1a77f29d97":"21831ddd-18c7-458d-b0f5-2a9a8606bc50"};
+var CLIENTS={
+  "07473774-3c78-4b2c-8d7d-aa1201ab2622":"f9da01b0-389a-4f6b-9d95-600e881eedcf", // Mack Kontaktformular
+  "0624af06-8a7c-4e52-9f84-ea4ba6fcbf7f":"f9da01b0-389a-4f6b-9d95-600e881eedcf", // Mack Rückruf-Wunsch
+  "42ec07b5-a7af-4938-a8f4-0e624302d0aa":"f9da01b0-389a-4f6b-9d95-600e881eedcf", // Mack Bewerbung
+  "289d3fc0-8af3-415e-b2ad-3e1a77f29d97":"21831ddd-18c7-458d-b0f5-2a9a8606bc50", // Oase Kontaktformular
+  "18704bfe-1e1a-4667-90f2-79832849612c":"21831ddd-18c7-458d-b0f5-2a9a8606bc50", // Oase Rückruf-Wunsch
+  "78287ec1-45b3-46f5-a09a-a5c7ad4b0e2d":"21831ddd-18c7-458d-b0f5-2a9a8606bc50"  // Oase Bewerbung
+};
 var tokens={};
 function getToken(formId){
   var cid=CLIENTS[formId];
