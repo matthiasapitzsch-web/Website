@@ -3,16 +3,21 @@
    und kennzeichnen die Nachricht mit [Rückruf] bzw. [Schnellbewerbung]. */
 (function(){
 "use strict";
-var CLIENT_ID=document.documentElement.getAttribute("data-wix-client")||"f9da01b0-389a-4f6b-9d95-600e881eedcf";
-var token=null;
-function getToken(){
-  if(token)return Promise.resolve(token);
-  return fetch("https://www.wixapis.com/oauth2/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:CLIENT_ID,grantType:"anonymous"})})
+// Jede Praxis hat bei Wix eine eigene Client-ID; sie gehört zum jeweiligen Formular.
+var CLIENTS={"07473774-3c78-4b2c-8d7d-aa1201ab2622":"f9da01b0-389a-4f6b-9d95-600e881eedcf","289d3fc0-8af3-415e-b2ad-3e1a77f29d97":"21831ddd-18c7-458d-b0f5-2a9a8606bc50"};
+var tokens={};
+function getToken(formId){
+  var cid=CLIENTS[formId];
+  if(!cid)return Promise.reject(new Error("client"));
+  if(tokens[cid])return Promise.resolve(tokens[cid]);
+  return fetch("https://www.wixapis.com/oauth2/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:cid,grantType:"anonymous"})})
     .then(function(r){return r.json();})
-    .then(function(d){if(!d.access_token)throw new Error("token");token=d.access_token;return token;});
+    .then(function(d){if(!d.access_token)throw new Error("token");tokens[cid]=d.access_token;return d.access_token;});
 }
+// Wix verlangt das internationale Format, z. B. +495511234567
+function e164(p){var s=String(p).trim(),d=s.replace(/[^\d]/g,"");if(/^\+/.test(s))return "+"+d;if(/^00/.test(d))return "+"+d.slice(2);if(/^0/.test(d))return "+49"+d.slice(1);return "+49"+d;}
 function submit(formId,data){
-  return getToken().then(function(tk){
+  return getToken(formId).then(function(tk){
     return fetch("https://www.wixapis.com/form-submission-service/v4/submissions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":tk},body:JSON.stringify({submission:{formId:formId,submissions:data}})});
   });
 }
@@ -66,7 +71,7 @@ function phoneOk(p){var d=p.replace(/[^\d]/g,"");return d.length>=6&&d.length<=1
       if(miss[0]&&miss[0].focus)miss[0].focus();
       return;
     }
-    var data={first_name_a1c2:first,last_name_b3d4:last,email_c5e6:mail,phone_d7f8:phone,message_e9a0:lines.join("\n"),privacy_consent_f1b2:true};
+    var data={first_name_a1c2:first,last_name_b3d4:last,email_c5e6:mail,phone_d7f8:e164(phone),message_e9a0:lines.join("\n"),privacy_consent_f1b2:true};
     btn.disabled=true;show("Wird gesendet …","");
     submit(formId,data).then(function(r){
       if(r.ok)return r;
