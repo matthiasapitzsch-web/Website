@@ -44,7 +44,8 @@ function phoneOk(p){var d=p.replace(/[^\d]/g,"");return d.length>=6&&d.length<=1
     mark(form.elements["first"],!first);if(!first)miss.push(form.elements["first"]);
     mark(form.elements["last"],!last);if(!last)miss.push(form.elements["last"]);
     mark(form.elements["phone"],!phoneOk(phone));if(!phoneOk(phone))miss.push(form.elements["phone"]);
-    mark(form.elements["email"],!mailOk(mail));if(!mailOk(mail))miss.push(form.elements["email"]);
+    var mailBad=kind==="rueckruf"?(mail!==""&&!mailOk(mail)):!mailOk(mail);   // beim Rückruf ist die E-Mail freiwillig
+    mark(form.elements["email"],mailBad);if(mailBad)miss.push(form.elements["email"]);
     var lines=[],noUmfang=false;
     if(kind==="rueckruf"){
       var zeit=checked("zeit")[0]||"egal";
@@ -67,11 +68,13 @@ function phoneOk(p){var d=p.replace(/[^\d]/g,"");return d.length>=6&&d.length<=1
     var consent=form.elements["consent"]&&form.elements["consent"].checked;
     if(miss.length||!consent){
       if(noUmfang&&miss.length===1&&consent)show("Bitte wähle aus, welcher Umfang für dich in Frage kommt.","err");
-      else show(kind==="rueckruf"?"Bitte geben Sie Ihren Namen, eine erreichbare Telefonnummer und Ihre E-Mail-Adresse an und stimmen Sie der Verwendung Ihrer Angaben zu.":"Bitte gib deinen Namen, eine Telefonnummer und deine E-Mail-Adresse an, wähle den Umfang und stimme der Verwendung deiner Angaben zu.","err");
+      else if(kind==="rueckruf"&&mailBad&&miss.length===1&&consent)show("Bitte prüfen Sie Ihre E-Mail-Adresse oder lassen Sie das Feld leer.","err");
+      else show(kind==="rueckruf"?"Bitte geben Sie Ihren Namen und eine erreichbare Telefonnummer an und stimmen Sie der Verwendung Ihrer Angaben zu.":"Bitte gib deinen Namen, eine Telefonnummer und deine E-Mail-Adresse an, wähle den Umfang und stimme der Verwendung deiner Angaben zu.","err");
       if(miss[0]&&miss[0].focus)miss[0].focus();
       return;
     }
     var data={first_name_a1c2:first,last_name_b3d4:last,email_c5e6:mail,phone_d7f8:e164(phone),message_e9a0:lines.join("\n"),privacy_consent_f1b2:true};
+    if(!mail)delete data.email_c5e6;
     btn.disabled=true;show("Wird gesendet …","");
     submit(formId,data).then(function(r){
       if(r.ok)return r;
