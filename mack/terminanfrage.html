@@ -32,7 +32,7 @@
 <p class="crumb"><a href="index.html">Startseite</a> › <a href="kontakt.html">Kontakt</a> › Terminanfrage</p>
 <p class="eyebrow reveal">Terminanfrage</p>
 <h1 class="reveal" style="--d:.06s">Termin anfragen</h1>
-<p class="lead reveal" style="--d:.12s">Neu bei uns oder schon Patient? Wählen Sie das passende Thema, wir melden uns schnellstmöglich bei Ihnen.</p>
+<p class="lead reveal" style="--d:.12s">Neu bei uns oder schon Patient? Wählen Sie das passende Thema, wir melden uns schnellstmöglich bei Ihnen. Kurzfristig Zeit? Dann tragen Sie sich in unsere <a href="#kurzfristig" style="color:var(--brand);font-weight:700">Liste für kurzfristige Termine</a> ein.</p>
 </div></section>
 <section style="padding-top:40px"><div class="wrap contact-grid">
 <div class="contact-info reveal">
@@ -62,6 +62,27 @@
 </form>
 </div></div>
 </div></section>
+<section id="kurzfristig" class="kf-sec"><div class="wrap"><div class="card kf-card reveal">
+<div class="kf-head"><p class="eyebrow">Kurzfristig Zeit?</p><h2>Liste für kurzfristige Termine</h2><p class="sub-text">Manchmal wird kurzfristig ein Termin frei, zum Beispiel durch eine Absage. Tragen Sie sich ein: Passt ein frei gewordener Termin zu Ihren Angaben, rufen wir Sie an. Ihr Eintrag gilt vier Wochen.</p></div>
+<form class="kf" data-kind="warteliste" data-form="d6aa603e-06d7-4245-835e-069c2267e560" data-tel="0551 93040" novalidate>
+<div class="fgrid">
+<div class="field"><label for="w-first">Vorname *</label><input id="w-first" name="first" autocomplete="given-name" required></div>
+<div class="field"><label for="w-last">Nachname *</label><input id="w-last" name="last" autocomplete="family-name" required></div>
+<div class="field"><label for="w-phone">Telefon *</label><input id="w-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div class="field"><label for="w-email">E-Mail (optional, für eine Eingangsbestätigung)</label><input id="w-email" name="email" type="email" autocomplete="email"></div>
+<fieldset class="field full kf-set"><legend>An welchen Tagen können Sie? *</legend><div class="kf-opts"><label class="kf-opt"><input type="checkbox" name="tage" value="Montag"><span>Montag</span></label><label class="kf-opt"><input type="checkbox" name="tage" value="Dienstag"><span>Dienstag</span></label><label class="kf-opt"><input type="checkbox" name="tage" value="Mittwoch"><span>Mittwoch</span></label><label class="kf-opt"><input type="checkbox" name="tage" value="Freitag"><span>Freitag</span></label></div></fieldset>
+<fieldset class="field full kf-set"><legend>Tageszeit</legend><div class="kf-opts"><label class="kf-opt"><input type="radio" name="zeit" value="vormittags"><span>vormittags</span></label><label class="kf-opt"><input type="radio" name="zeit" value="nachmittags"><span>nachmittags</span></label><label class="kf-opt"><input type="radio" name="zeit" value="egal wann" checked><span>egal wann</span></label></div></fieldset>
+<fieldset class="field full kf-set"><legend>Wie kurzfristig können Sie kommen?</legend><div class="kf-opts"><label class="kf-opt"><input type="radio" name="vorlauf" value="auch am selben Tag" checked><span>auch am selben Tag</span></label><label class="kf-opt"><input type="radio" name="vorlauf" value="ab dem nächsten Tag"><span>ab dem nächsten Tag</span></label><label class="kf-opt"><input type="radio" name="vorlauf" value="mit 2 bis 3 Tagen Vorlauf"><span>mit 2 bis 3 Tagen Vorlauf</span></label></div></fieldset>
+<div class="field"><label for="w-beh">Behandlung laut Verordnung</label><select id="w-beh" name="behandlung"><option value="">Bitte wählen (optional)</option><option>Krankengymnastik (KG)</option><option>Manuelle Therapie (MT)</option><option>Manuelle Lymphdrainage (MLD)</option><option>KG ZNS Bobath</option><option>CMD – Kiefer</option><option>weiß ich nicht</option></select></div>
+<fieldset class="field kf-set"><legend>Sind Sie schon bei uns in Behandlung?</legend><div class="kf-opts"><label class="kf-opt"><input type="radio" name="status" value="ja"><span>ja</span></label><label class="kf-opt"><input type="radio" name="status" value="nein, ich bin neu"><span>nein, ich bin neu</span></label></div></fieldset>
+<div class="field full"><label for="w-note">Hinweis für uns (optional)</label><textarea id="w-note" name="note" rows="2" placeholder="Zum Beispiel: nicht vor 10 Uhr. Bitte keine ausführlichen Gesundheitsangaben."></textarea></div>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="check full"><input type="checkbox" name="consent" required><span>Ich bin damit einverstanden, dass meine Angaben, einschließlich der Angabe zur Behandlung, für die Liste für kurzfristige Termine verwendet und vier Wochen gespeichert werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span></label>
+</div>
+<p style="margin:22px 0 0"><button class="btn" type="submit">Auf die Liste setzen</button></p>
+<p class="kf-msg" role="status" aria-live="polite"></p>
+</form>
+</div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap foot-grid"><div class="foot-col"><p class="foot-brand">Physiotherapie Mack</p><address>Physiotherapie in Göttingen<br>Kirchstraße 7<br>37081 Göttingen<br><a href="tel:+4955193040">0551 93040</a><br><a href="mailto:physiotherapie.mack@web.de">physiotherapie.mack@web.de</a></address><div class="foot-social"><a href="https://www.facebook.com/share/1Dt2waxpEB/" target="_blank" rel="noopener" aria-label="Physiotherapie Mack bei Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/physiotherapiepraxismack" target="_blank" rel="noopener" aria-label="Physiotherapie Mack bei Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div></div><div class="foot-col"><h4 aria-level="2">Leistungen</h4><ul><li><a href="kg.html">Krankengymnastik (KG)</a></li><li><a href="mt.html">Manuelle Therapie (MT)</a></li><li><a href="mld.html">Manuelle Lymphdrainage (MLD)</a></li><li><a href="bobath.html">KG ZNS Bobath</a></li><li><a href="cmd.html">CMD – Kiefer</a></li><li><a href="hausbesuche.html">Haus- und Heimbesuche</a></li></ul></div><div class="foot-col"><h4 aria-level="2">Die Praxis</h4><ul><li><a href="praxis.html">Die Praxis</a></li><li><a href="aktuelles.html">Aktuelles</a></li><li><a href="faq.html">Häufige Fragen</a></li><li><a href="zuzahlungsrechner.html">Zuzahlungsrechner</a></li><li><a href="karriere.html">Karriere</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="terminanfrage.html">Terminanfrage</a></li><li><a href="anfahrt.html">Anfahrt</a></li><li><a href="oeffnungszeiten.html">Öffnungszeiten</a></li></ul></div><div class="foot-col"><h4 aria-level="2">Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="bildnachweise.html">Bildnachweise</a></li></ul></div></div><div class="wrap foot-bottom"><span>© 2026 Physiotherapie Mack, Kirchstraße 7, 37081 Göttingen</span><span class="foot-cookie">Diese Website setzt nur technisch notwendige Cookies, keine Statistik und keine Werbung. <a href="datenschutz.html">Mehr im Datenschutz</a></span></div></footer>
 <script>
@@ -282,6 +303,7 @@ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isInter
 els.forEach(function(e){io.observe(e);});
 })();
 </script>
+<script src="kurzform.js" defer></script>
 <script src="chatbot-config.js" defer></script><script src="chatbot.js" defer></script>
 </body>
 </html>
