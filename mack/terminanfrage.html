@@ -244,7 +244,7 @@ return;
 var data={};
 data[T.topic]=tp;data[T.first]=v('first');data[T.last]=v('last');data[T.email]=mail;data[T.consent]=true;
 var phone=v('phone');
-if(phone)data[T.phone]=phone;
+if(phone)data[T.phone]=(function(p){var s=String(p).trim(),d=s.replace(/[^\d]/g,"");if(/^\+/.test(s))return "+"+d;if(/^00/.test(d))return "+"+d.slice(2);if(/^0/.test(d))return "+49"+d.slice(1);return "+49"+d;})(phone);
 if(v('termin'))data[T.termin]=v('termin');
 if(v('message'))data[T.msg]=v('message');
 if(neuP){

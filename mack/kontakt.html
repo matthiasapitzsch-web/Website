@@ -139,7 +139,7 @@ if(mc.suggest&&confirmedMail!==mail){confirmedMail=mail;show('Meinten Sie '+mc.s
 var text=(leistung?'[Leistung: '+leistung+'] ':'')+v('message');
 var data={first_name_a1c2:v('first'),last_name_b3d4:v('last'),email_c5e6:mail,message_e9a0:text,privacy_consent_f1b2:true};
 var phone=v('phone');
-if(phone)data.phone_d7f8=phone;
+if(phone)data.phone_d7f8=(function(p){var s=String(p).trim(),d=s.replace(/[^\d]/g,"");if(/^\+/.test(s))return "+"+d;if(/^00/.test(d))return "+"+d.slice(2);if(/^0/.test(d))return "+49"+d.slice(1);return "+49"+d;})(phone);
 btn.disabled=true;
 show('Wird gesendet …','');
 send(data).then(function(r){
