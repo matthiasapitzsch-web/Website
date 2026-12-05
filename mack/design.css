@@ -968,3 +968,35 @@ main>section.hero,main>section.zzr-teaser{overflow-x:clip}
 .cb-fab:not(#_){animation:none!important}
 /* Überschrift: längerer Text, ruhigere Größe */
 .hero h1:not(#_){font-size:clamp(36px,4.6vw,60px)!important;line-height:1.08!important;max-width:15ch}
+/* Fußzeile neu: nach Aufgaben statt Kategorien (Termin, Adresse, Zeiten, Kontakt, Seiten, Rechtliches) */
+.site-footer.sf:not(#_){background:var(--deep)!important;color:rgba(255,255,255,.78)!important;padding:56px 0 24px!important;border-top:0!important;line-height:1.6}
+.site-footer.sf:not(#_):not(#_) a{color:#fff!important;text-decoration:none}
+.sf:not(#_) a:hover{text-decoration:underline;text-underline-offset:3px}
+.sf:not(#_) a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.sf .wrap:not(#_){line-height:1.6}
+.sf-cta{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.14)}
+.sf .sf-claim:not(#_){color:#fff!important;margin:0;font-size:clamp(24px,3vw,32px)!important;line-height:1.2;font-weight:600!important;max-width:22ch}
+.sf-actions{display:flex;gap:12px;flex-wrap:wrap}
+.site-footer.sf .sf-actions .btn:not(.ghost):not(#_):not(#_){background:#fff!important;color:var(--deep)!important;text-decoration:none}
+.sf .sf-actions .btn.ghost:not(#_){background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;text-decoration:none}
+.sf .sf-actions .btn:not(#_):hover{text-decoration:none;filter:brightness(.95)}
+.sf-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;padding-top:32px;padding-bottom:32px}
+.sf .sf-name:not(#_){color:#fff!important;font-size:18px;font-weight:600!important;margin:0 0 8px}
+.sf address:not(#_){font-style:normal;color:rgba(255,255,255,.78)!important;margin:0}
+.sf-more{margin:12px 0 0;font-size:15px}
+.sf-hours{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:0;font-variant-numeric:tabular-nums}
+.sf-hours dt{color:#fff;font-weight:600}
+.sf-hours dd{margin:0}
+.sf-hours .sf-closed{color:rgba(255,255,255,.55)}
+.sf-contact{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.sf-social{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sf .sf-social a:not(#_){display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:14px}
+.sf-social svg{width:16px;height:16px}
+.sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:20px;padding-bottom:20px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
+.site-footer.sf .sf-links a:not(#_):not(#_){color:rgba(255,255,255,.85)!important}
+.sf-bottom{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.62)}
+.sf-legal{display:flex;gap:16px;flex-wrap:wrap}
+.site-footer.sf .sf-legal a:not(#_):not(#_),.site-footer.sf .foot-cookie a:not(#_):not(#_){color:rgba(255,255,255,.85)!important}
+.sf .foot-cookie:not(#_){margin-left:auto;opacity:1}
+@media(max-width:820px){.sf-grid{grid-template-columns:1fr 1fr}.sf-grid>.sf-block:first-child{grid-column:1/-1}}
+@media(max-width:560px){.site-footer.sf:not(#_){padding-top:40px!important}.sf-grid{grid-template-columns:1fr;gap:24px}.sf-actions .btn{flex:1 1 auto;text-align:center}.sf .foot-cookie:not(#_){margin-left:0}}
